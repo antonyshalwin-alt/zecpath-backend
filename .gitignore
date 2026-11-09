@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+db.sqlite3
+db_backup_before_migration.sqlite3
+media/
+staticfiles/
+.vscode/
+.idea/
