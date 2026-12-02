@@ -4,8 +4,8 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from .models import Job, User
-from.serializers import JobSerializer, UserSerializer
-
+from .serializers import JobSerializer, UserSerializer
+from .services import create_job
 
 def home(request):
     return HttpResponse("Hello Zecpath Backend")
@@ -25,9 +25,12 @@ class JobCreateAPI(APIView):
         serializer = JobSerializer(data=request.data)
 
         if serializer.is_valid():
-            serializer.save()
+            job = create_job(serializer.validated_data)
+
+            response_serializer = JobSerializer(job)
+
             return Response(
-                serializer.data,
+                response_serializer.data,
                 status=status.HTTP_201_CREATED
             )
 
